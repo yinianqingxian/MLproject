@@ -237,10 +237,10 @@ def make_views(bgr_images, switches):
 
         # ---- BILATERAL FILTER | SMOOTH NOISE WHILE RETAINING EDGES ----
         # Neighbor weights depend on pixel distance and color similarity.
-        # d=5 sets the neighborhood diameter. sigmaColor=25 and sigmaSpace=2
+        # d=5 sets the neighborhood diameter. sigmaColor=12 and sigmaSpace=2
         # set the falloff for color differences and spatial distances.
         if switches.bilateral:
-            image = cv2.bilateralFilter(image, d=5, sigmaColor=25, sigmaSpace=2)
+            image = cv2.bilateralFilter(image, d=5, sigmaColor=12, sigmaSpace=2)
 
         # ---- CLAHE | INCREASE LOCAL CONTRAST ON THE LAB L CHANNEL ----
         # Use a 4 by 4 tile grid and clipLimit=2.0 to limit contrast amplification.

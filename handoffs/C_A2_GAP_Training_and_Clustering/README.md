@@ -1,5 +1,7 @@
 # GTSRB 七类限速牌训练与聚类
 
+**论文复现入口**见 [正式 sigmaColor=12 训练与评估](../../reproduction/formal_sigma12/README.md)。对应权重与结果见 [Table II 权重索引](../../reproduction/formal_sigma12/TABLE_II_CHECKPOINTS.md)。此页的单文件开关也采用 `sigmaColor=12`，可用于交互式训练与聚类。
+
 `train_and_cluster.py` 是带英文注释的单文件实现，直接使用官方 ResNet18 和原生全局平均池化（GAP）。
 
 | 开关 | 开启 | 关闭 |

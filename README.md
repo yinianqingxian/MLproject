@@ -1,6 +1,12 @@
 # MLproject
 
-DS 4023 交通标志鲁棒性研究。项目使用 GTSRB 七类限速标志，比较训练增强策略、CLAHE 单分支与双视图融合。当前 C 部分使用 Torchvision 官方 ImageNet 预训练 ResNet18，共享编码器导出 512 维特征。正式矩阵为五组配置各三个种子，共 15 次。实验设置见 [训练协议](PROTOCOL.md)。
+DS 4023 七类 GTSRB 限速牌分类项目。最终论文与演示使用冻结的 A2 划分，在 13 个开发条件上比较七种 ResNet18 配置。四个含双边滤波的配置在训练与推理中使用 `sigmaColor=12`。
+
+## 最终论文实验
+
+- [正式源码、环境与复现步骤](reproduction/formal_sigma12/README.md)
+- [Table II 的 21 个权重、运行与评估来源](reproduction/formal_sigma12/TABLE_II_CHECKPOINTS.md)
+- [逐条件逐种子结果](reproduction/formal_sigma12/reference/table_ii_by_seed_and_condition.csv)
 
 团队成员在各自的分支提交改动，通过 Pull Request 合入 `main`。[贡献指南](CONTRIBUTING.md)
 
@@ -41,7 +47,7 @@ bash SPARK.sh report
 
 训练结果默认写入 `results/study_resnet18_spark_v1/`，报告写入 `report/c_part_resnet18_spark/C_REPORT.md`。环境检查与失败恢复见 [DGX Spark 说明](DGX_SPARK.md)。原始数据、初始化文件、大型训练产物与离线安装材料由训练机器或独立训练包保存。
 
-## 已有结果
+## 历史训练与交接记录
 
 - 历史 SmallCNN 的 15 次开发验证结果，含报告、图表和汇总指标。 [历史 C 报告](report/c_part/C_REPORT.md)
 - B 的 12 组 ResNet18 单分支汇总与输入一致性检查。正式配对分析需要先对齐输入像素。 [B/C 交接审查](results/b_handoff_review_20261122/REVIEW.md)
